@@ -1,3 +1,5 @@
+import { isPasswordLabel } from "./password-words";
+
 export type SecretType = (typeof patterns)[number]["type"];
 export type Severity = "high" | "medium";
 export type SecretPattern = {
@@ -5,6 +7,8 @@ export type SecretPattern = {
     pattern: RegExp;
     severity: Severity;
     ignore?: RegExp;
+    /** called with the contents of the matched string literal (without quotes) */
+    ignoreValue?: (value: string) => boolean;
 };
 
 // secret patterns, ordered from specific to generic
@@ -76,8 +80,11 @@ const patterns = [
     },
     {
         type: "Password",
-        pattern: /passw(or)?d\s*[:=]\s*['"][^'"\n]{6,60}['"]/gi,
+        // value must end with the same quote it started with, but may contain the other one or escapes
+        pattern:
+            /passw(?:or)?d\s*[:=]\s*(['"])(?:(?!\1)[^\\\n]|\\[^\n]){6,60}\1/gi,
         ignore: /['"]([^'"]*password['"]|(\))?\.concat\()/i,
+        ignoreValue: isPasswordLabel,
         severity: "medium", // frequently matches translation strings
     },
 ] as const;

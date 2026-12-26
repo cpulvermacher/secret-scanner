@@ -1,5 +1,9 @@
 # Change Log
 
+## [Unreleased]
+- Reduce false positives for 'Password' type: ignore translations of the word "password" and UI texts containing it.
+- Detect passwords containing quotes.
+
 ## [0.8.1]
 - Fix: `about:` URLs might be shown as source.
 
