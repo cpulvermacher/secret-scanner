@@ -332,4 +332,52 @@ MIIEowIBAAKCAQEA4qiXjy1QfUVmphYeT0QKJ4GV6nN5fD6l8LqNVlJGl2p3K5Hp
         expect(result).toHaveLength(1);
         expect(result[0].severity).toBe("medium");
     });
+
+    it.each([
+        "Passwort",
+        "Password:",
+        "Password *",
+        "Passwords",
+        "Wachtwoord",
+        "Contraseña",
+        String.raw`Contrase\xf1a`,
+        String.raw`Contrase\u00F1a`,
+        String.raw`Contrase\u{f1}a`,
+        "Contrasen\u0303a",
+        "Пароль",
+        String.raw`has\u0142o`,
+        String.raw`\u5bc6\u7801`,
+        "パスワードを入力",
+        "비밀번호를 입력하세요",
+        "Mot de passe",
+        "Mot de passe de l'utilisateur",
+        String.raw`Mot de passe de l\'utilisateur`,
+        "Forgot password?",
+        "Passwort eingeben",
+        "Введите пароль",
+        "Nhập mật khẩu",
+    ])("should ignore password label: %s", (value) => {
+        expect(scan(`{password:"${value}"}`)).toEqual([]);
+    });
+
+    it.each([
+        "changeme",
+        "hunterhunter",
+        "SuperPassword!",
+        "password!",
+        "password1",
+        "Passwort123",
+        "my_password_1",
+        "P@sswört99",
+        String.raw`P@ssw\u00f6rt99`,
+        "correct horse battery staple",
+        "it's-Secret9",
+        String.raw`quote\"Secret9`,
+        String.raw`bad\u{ffffff}escape`,
+    ])("should still detect weak or unusual password: %s", (value) => {
+        const result = scan(`{password:"${value}"}`);
+
+        expect(result).toHaveLength(1);
+        expect(result[0].match).toBe(`password:"${value}"`);
+    });
 });

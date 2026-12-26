@@ -22,6 +22,9 @@ export function scan(content: string): Secret[] {
             if (pattern.ignore?.test(match[0])) {
                 continue;
             }
+            if (pattern.ignoreValue?.(getQuotedValue(match[0]))) {
+                continue;
+            }
 
             // Check if this range overlaps with any already-matched range
             const matchStart = match.index;
@@ -44,4 +47,9 @@ export function scan(content: string): Secret[] {
     });
 
     return results;
+}
+
+/** returns the contents of the string literal at the end of the match */
+function getQuotedValue(match: string): string {
+    return match.slice(match.search(/['"]/) + 1, -1);
 }
