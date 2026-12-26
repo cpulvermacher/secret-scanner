@@ -1,5 +1,8 @@
 # Change Log
 
+## [0.9.1]
+- Firefox: add data collection info to the manifest (scripts are scanned locally, and results never leave the browser). Also require version 142 or later for Android.
+
 ## [0.9.0]
 - Detect GitLab, npm, SendGrid and Hugging Face tokens, Slack webhook URLs, AWS secret keys, client secrets, and database URLs containing a password.
 - Detect more formats of Stripe, Slack, OpenAI, Anthropic and GitHub tokens.
