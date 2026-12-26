@@ -49,7 +49,7 @@ export function scan(content: string): Secret[] {
     return results;
 }
 
-/** returns the contents of the string literal at the end of the match */
+/** returns the contents of the string literal at the end of the match. The key before it may be quoted, too. */
 function getQuotedValue(match: string): string {
-    return match.slice(match.search(/['"]/) + 1, -1);
+    return match.replace(/^[^:=]*[:=]\s*/, "").slice(1, -1);
 }
