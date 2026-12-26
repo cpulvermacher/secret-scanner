@@ -1,12 +1,11 @@
 # Change Log
 
-## [Unreleased]
-- Reduce false positives for 'Password' type: ignore translations of the word "password" and UI texts containing it.
-- Ignore translation keys and API schema types assigned to password fields, e.g. `password: "string"`.
-- Detect passwords containing quotes.
-- Detect passwords and API keys assigned to quoted keys, e.g. `{"password": "..."}` or `config["apiKey"] = "..."`.
+## [0.9.0]
 - Detect GitLab, npm, SendGrid and Hugging Face tokens, Slack webhook URLs, AWS secret keys, client secrets, and database URLs containing a password.
 - Detect more formats of Stripe, Slack, OpenAI, Anthropic and GitHub tokens.
+- Reduce false positives for 'Password' type: ignore translations of the word "password" and UI texts containing it.
+- Detect passwords containing quotes.
+- Detect passwords and API keys assigned to quoted keys, e.g. `{"password": "..."}` or `config["apiKey"] = "..."`.
 
 ## [0.8.1]
 - Fix: `about:` URLs might be shown as source.
